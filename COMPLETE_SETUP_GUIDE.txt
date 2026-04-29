@@ -1,0 +1,197 @@
+MAHAQAZAT - XAMPP INSTALLATION GUIDE
+
+STEP 1: DOWNLOAD AND EXTRACT
+=============================
+1. Download this project
+2. Extract to: C:\xampp\htdocs\mahaqazat\
+3. Project structure should be:
+   - C:\xampp\htdocs\mahaqazat\index.php
+   - C:\xampp\htdocs\mahaqazat\config\
+   - C:\xampp\htdocs\mahaqazat\includes\
+   - C:\xampp\htdocs\mahaqazat\templates\
+   - C:\xampp\htdocs\mahaqazat\public\
+   - C:\xampp\htdocs\mahaqazat\database\
+
+STEP 2: START XAMPP
+===================
+1. Open XAMPP Control Panel
+2. Start Apache
+3. Start MySQL
+
+STEP 3: CREATE DATABASE
+=======================
+1. Open browser: http://localhost/phpmyadmin
+2. Click "Databases" tab
+3. Create database named: mahaqazat
+   - Charset: utf8mb4_unicode_ci
+4. Select mahaqazat database
+5. Go to "Import" tab
+6. Choose: database/schema.sql
+7. Click "Go" to import
+
+STEP 4: CONFIGURE PROJECT
+==========================
+1. Open: config/database.php
+2. Set your MySQL credentials:
+   - DB_HOST: localhost
+   - DB_NAME: mahaqazat
+   - DB_USER: root
+   - DB_PASS: (your password, leave empty if no password)
+
+STEP 5: ACCESS PROJECT
+======================
+1. Open browser
+2. Visit: http://localhost/mahaqazat/
+3. You'll be redirected to login page
+
+STEP 6: LOGIN
+=============
+Email: admin@msbw.gov.in
+Password: password
+
+AFTER LOGIN:
+- Change your password immediately
+- Navigate using the dashboard menu
+- Users section allows adding more users
+
+CORE FILES TO USE
+=================
+These files are production-ready and should be downloaded:
+
+ROOT LEVEL:
+- index.php (login page)
+- dashboard.php (main dashboard)
+- logout.php (logout handler)
+
+FOLDERS TO USE:
+- config/ (database configuration)
+- includes/ (Database, Auth, Session classes)
+- templates/ (header, footer, navigation)
+- public/ (all modules: users, kazis, marriages, etc.)
+- database/ (schema.sql and seed data)
+- public/assets/ (CSS and JavaScript)
+
+FILES TO IGNORE (Next.js/React remnants):
+- components/ folder
+- hooks/ folder
+- app/ folder
+- *.tsx files
+- next-env.d.ts
+- node_modules/
+- tailwind.config.ts
+- tsconfig.json
+
+These are leftover from initial setup and should NOT be used.
+
+TROUBLESHOOTING
+===============
+White Screen:
+- Check config/database.php credentials
+- Make sure database exists
+- Check PHP error logs
+
+Login Not Working:
+- Verify admin account exists: SELECT * FROM users;
+- Password hash for "password": $2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi
+- Clear browser cookies and try again
+
+Links Not Working:
+- Make sure you're accessing: http://localhost/mahaqazat/
+- Not just: http://localhost/
+- Check that files exist in public/ folders
+
+Styles/JavaScript Not Loading:
+- Press Ctrl+Shift+Delete to clear browser cache
+- Check browser F12 -> Network tab for failed requests
+- Verify public/assets/css/ and public/assets/js/ folders exist
+
+DATABASE CONNECTION ERROR:
+- Xampp -> MySQL not started (click Start)
+- Wrong credentials in config/database.php
+- Database "mahaqazat" not created
+- Check if PDO MySQL extension is enabled in php.ini
+
+IMPORTANT SECURITY NOTES
+========================
+1. Change admin password after first login
+2. Set DB_PASS to actual password in config/database.php
+3. Use strong passwords for all users
+4. Keep config/database.php file permissions restrictive
+5. Don't share your database credentials
+6. Regularly backup your database
+7. Test backups regularly
+
+PROJECT STRUCTURE AFTER DOWNLOAD
+=================================
+mahaqazat/
+├── index.php (LOGIN - START HERE)
+├── dashboard.php (MAIN PAGE AFTER LOGIN)
+├── logout.php
+├── config/
+│   └── database.php (EDIT THIS - ADD YOUR CREDENTIALS)
+├── includes/
+│   ├── Database.php (PDO Connection)
+│   ├── Auth.php (Authentication)
+│   ├── Session.php (Session Management)
+│   └── helpers.php (Utilities)
+├── templates/
+│   ├── header.php (Navigation Bar)
+│   ├── footer.php (Bottom Scripts)
+│   └── nav.php (Navigation Menu)
+├── public/
+│   ├── users/ (User Management)
+│   │   ├── index.php
+│   │   ├── create.php
+│   │   └── edit.php
+│   ├── kazis/ (Kazi Records)
+│   │   ├── index.php
+│   │   ├── create.php
+│   │   ├── view.php
+│   │   └── card.php
+│   ├── marriages/ (Marriage Records)
+│   │   ├── index.php
+│   │   ├── create.php
+│   │   └── view.php
+│   ├── certificates/ (Certificates)
+│   │   ├── index.php
+│   │   ├── view.php
+│   │   └── verify.php
+│   ├── booklets/ (Booklet Management)
+│   │   ├── index.php
+│   │   ├── view.php
+│   │   └── lifecycle.php
+│   ├── approvals/ (Approval Workflow)
+│   │   └── index.php
+│   └── assets/
+│       ├── css/
+│       │   └── style.css (Bootstrap + Custom Styles)
+│       └── js/
+│           └── main.js (JavaScript Functions)
+├── database/
+│   ├── schema.sql (IMPORT THIS IN phpMyAdmin)
+│   └── seed.sql (Optional sample data)
+└── README.md (Project Overview)
+
+QUICK START CHECKLIST
+=====================
+[ ] Extract project to C:\xampp\htdocs\mahaqazat\
+[ ] Start XAMPP (Apache + MySQL)
+[ ] Open phpMyAdmin and create database "mahaqazat"
+[ ] Import database/schema.sql
+[ ] Edit config/database.php with your credentials
+[ ] Visit http://localhost/mahaqazat/
+[ ] Login with admin@msbw.gov.in / password
+[ ] Change admin password
+[ ] Start using the application
+
+Need Help?
+==========
+If something doesn't work:
+1. Check this guide again
+2. Check browser F12 console for errors
+3. Check Apache error logs
+4. Verify database connection
+5. Make sure you're in the right folder
+6. Clear browser cache
+
+Happy coding!

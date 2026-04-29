@@ -1,0 +1,260 @@
+MAHAQAZAT - FILES TO DOWNLOAD AND USE
+
+When you download this project, use ONLY these files and folders:
+(Ignore everything else - they are Next.js/React remnants)
+
+===========================================
+ESSENTIAL FILES - DOWNLOAD AND USE THESE
+===========================================
+
+ROOT LEVEL FILES:
+├── index.php ................................. LOGIN PAGE (main entry point)
+├── dashboard.php ............................. MAIN DASHBOARD
+├── logout.php ................................ LOGOUT HANDLER
+├── 00-READ-ME-FIRST.md ....................... START HERE - INSTRUCTIONS
+├── COMPLETE_SETUP_GUIDE.txt .................. FULL SETUP INSTRUCTIONS
+└── database/
+    ├── schema.sql ............................ DATABASE SCHEMA - IMPORT THIS
+    └── [contains database tables and structure]
+
+CONFIG FOLDER:
+├── config/
+│   └── database.php .......................... DATABASE CONFIGURATION - EDIT THIS
+
+INCLUDES FOLDER:
+├── includes/
+│   ├── Database.php .......................... MySQL Connection Class
+│   ├── Auth.php .............................. Authentication Class
+│   ├── Session.php ........................... Session Management
+│   └── helpers.php ........................... Utility Functions
+
+TEMPLATES FOLDER:
+├── templates/
+│   ├── header.php ............................ Navigation Header
+│   ├── footer.php ............................ Footer + Scripts
+│   └── [may contain nav.php]
+
+PUBLIC FOLDER (ALL MODULES):
+├── public/
+│   ├── users/
+│   │   ├── index.php ......................... User List
+│   │   ├── create.php ........................ Add User
+│   │   └── edit.php .......................... Edit User
+│   ├── kazis/
+│   │   ├── index.php ......................... Kazi List
+│   │   ├── create.php ........................ Add Kazi
+│   │   ├── view.php .......................... View Kazi
+│   │   └── card.php .......................... Kazi Card
+│   ├── marriages/
+│   │   ├── index.php ......................... Marriage List
+│   │   ├── create.php ........................ Add Marriage
+│   │   └── view.php .......................... View Marriage
+│   ├── certificates/
+│   │   ├── index.php ......................... Certificate List
+│   │   ├── view.php .......................... View Certificate
+│   │   └── verify.php ........................ Verify Certificate
+│   ├── booklets/
+│   │   ├── index.php ......................... Booklet List
+│   │   ├── view.php .......................... View Booklet
+│   │   └── lifecycle.php ..................... Booklet Lifecycle
+│   ├── approvals/
+│   │   └── index.php ......................... Approval Workflow
+│   └── assets/
+│       ├── css/
+│       │   └── style.css ..................... Stylesheet (Bootstrap + Custom)
+│       └── js/
+│           └── main.js ....................... JavaScript Functions
+
+===========================================
+FILES TO IGNORE - DO NOT USE THESE
+===========================================
+
+DELETE OR IGNORE:
+├── components/ .............................. React components (NOT PHP)
+├── hooks/ .................................... React hooks (NOT PHP)
+├── app/ ...................................... Next.js app directory (NOT PHP)
+├── *.tsx .................................... TypeScript/React files
+├── next-env.d.ts ............................ Next.js configuration
+├── tailwind.config.ts ....................... Tailwind CSS (NOT USED)
+├── tsconfig.json ............................ TypeScript config
+├── postcss.config.mjs ....................... PostCSS config
+├── package.json ............................. Node.js package file
+├── pnpm-lock.yaml ........................... Node lock file
+└── node_modules/ ............................ Node dependencies
+
+These are leftover from initial setup and cause confusion.
+They are NOT part of the PHP project.
+
+===========================================
+INSTALLATION STEPS
+===========================================
+
+1. DOWNLOAD: Get all the ESSENTIAL FILES listed above
+
+2. EXTRACT: Place in C:\xampp\htdocs\mahaqazat\
+
+3. DATABASE SETUP:
+   - Start XAMPP (Apache + MySQL)
+   - Open http://localhost/phpmyadmin
+   - Create database: mahaqazat
+   - Import: database/schema.sql
+
+4. CONFIGURE: Edit config/database.php with your credentials
+
+5. RUN: Visit http://localhost/mahaqazat/
+
+6. LOGIN:
+   Email: admin@msbw.gov.in
+   Password: password
+
+===========================================
+DIRECTORY STRUCTURE AFTER DOWNLOAD
+===========================================
+
+mahaqazat/
+│
+├── index.php .......................... Login page
+├── dashboard.php ..................... Main dashboard
+├── logout.php ........................ Logout page
+│
+├── config/
+│   └── database.php .................. Database config (EDIT THIS)
+│
+├── includes/
+│   ├── Database.php .................. Database class
+│   ├── Auth.php ...................... Auth class
+│   ├── Session.php ................... Session class
+│   └── helpers.php ................... Helper functions
+│
+├── templates/
+│   ├── header.php .................... Header with nav
+│   └── footer.php .................... Footer with scripts
+│
+├── public/
+│   ├── users/ ........................ User management module
+│   ├── kazis/ ........................ Kazi management module
+│   ├── marriages/ .................... Marriage records module
+│   ├── certificates/ ................. Certificates module
+│   ├── booklets/ ..................... Booklet management module
+│   ├── approvals/ .................... Approvals module
+│   └── assets/
+│       ├── css/style.css ............. Styles
+│       └── js/main.js ................ JavaScript
+│
+├── database/
+│   ├── schema.sql .................... Database schema (IMPORT THIS)
+│   └── seed.sql ...................... Optional sample data
+│
+└── Documentation files:
+    ├── 00-READ-ME-FIRST.md ........... Read this first
+    ├── COMPLETE_SETUP_GUIDE.txt ...... Full setup instructions
+    └── README.md ..................... Project overview
+
+===========================================
+KEY FILES EXPLAINED
+===========================================
+
+index.php (ROOT)
+- Entry point of the application
+- Shows login form
+- Redirects to dashboard if logged in
+- No login required to access
+
+dashboard.php (ROOT)
+- Main dashboard after login
+- Shows statistics and quick actions
+- Requires login (Session check)
+- Navigation bar to access all modules
+
+config/database.php
+- Database connection configuration
+- SET YOUR CREDENTIALS HERE
+- DB_HOST: localhost (or your server)
+- DB_NAME: mahaqazat
+- DB_USER: root (or your user)
+- DB_PASS: (your password)
+
+database/schema.sql
+- Complete database structure
+- All tables, relationships, and constraints
+- IMPORT this via phpMyAdmin
+
+includes/Database.php
+- PDO MySQL connection class
+- Singleton pattern
+- Query execution and data fetching
+- Used by all PHP files
+
+includes/Auth.php
+- User authentication class
+- Login/logout functions
+- Password verification (bcrypt)
+- Session management
+
+includes/helpers.php
+- Utility functions
+- Redirect, sanitize, logging functions
+- Used throughout the application
+
+templates/header.php
+- HTML header with Bootstrap
+- Navigation bar with menu items
+- Role-based menu visibility
+- CSS and JavaScript includes
+
+templates/footer.php
+- HTML footer
+- Bootstrap JavaScript
+- Custom JavaScript file
+- Closes body and html tags
+
+public/* folders
+- Different modules (users, kazis, marriages, etc.)
+- Each module has index, create, edit, view pages
+- All use config/database.php and includes/
+
+public/assets/css/style.css
+- Bootstrap CSS included inline
+- Custom styles for the application
+- Responsive design
+
+public/assets/js/main.js
+- Form validation
+- Dynamic behaviors
+- Utility functions for frontend
+
+===========================================
+AFTER DOWNLOAD CHECKLIST
+===========================================
+
+[ ] Only have these folders/files (remove React files)
+    ✓ config/
+    ✓ includes/
+    ✓ templates/
+    ✓ public/
+    ✓ database/
+    ✓ *.php files at root
+    ✗ components/
+    ✗ hooks/
+    ✗ app/
+    ✗ *.tsx files
+
+[ ] Extract to correct path: C:\xampp\htdocs\mahaqazat\
+
+[ ] Start XAMPP services (Apache + MySQL)
+
+[ ] Create database using phpMyAdmin
+
+[ ] Import schema.sql file
+
+[ ] Edit config/database.php with your credentials
+
+[ ] Visit http://localhost/mahaqazat/
+
+[ ] Login and change admin password
+
+[ ] Start using the application
+
+If you follow these steps, your project will work perfectly!
+
+Questions? Check COMPLETE_SETUP_GUIDE.txt for detailed troubleshooting.

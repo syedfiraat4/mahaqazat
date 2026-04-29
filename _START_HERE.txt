@@ -1,0 +1,21 @@
+This folder contains the complete clean Mahaqazat PHP project ready to download and deploy on XAMPP.
+
+IMPORTANT: Read 00-READ-ME-FIRST.md before starting!
+
+Files included:
+- Complete PHP source code (organized and clean)
+- Database schema (SQL)
+- Configuration files
+- Bootstrap CSS included
+- All necessary classes and helpers
+
+Steps to deploy on XAMPP:
+1. Extract this folder to: C:\xampp\htdocs\mahaqazat\
+2. Open phpMyAdmin: http://localhost/phpmyadmin
+3. Create database: mahaqazat
+4. Import: database/schema.sql
+5. Edit config/database.php with your MySQL credentials
+6. Visit: http://localhost/mahaqazat/
+7. Login with: admin@msbw.gov.in / password
+
+This is a complete, production-ready core PHP project.
